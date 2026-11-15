@@ -85,6 +85,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Non dichiarare a tutti che il sito gira su Next.js (header X-Powered-By).
   poweredByHeader: false,
+  experimental: {
+    // Sportello legale: la segnalazione può avere allegati (max 4 MB in tutto,
+    // controllato nel browser e sul server). Predefinito di Next: 1 MB.
+    // Oltre i 4,5 MB la richiesta la rifiuta comunque Vercel.
+    serverActions: { bodySizeLimit: "4.5mb" },
+  },
   async headers() {
     // Keystatic: CSP minima obbligatoria + completa in osservazione. Le regole
     // successive sovrascrivono le precedenti per la stessa chiave.

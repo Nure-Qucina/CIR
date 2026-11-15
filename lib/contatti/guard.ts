@@ -44,20 +44,54 @@ export function isEmail(value: string): boolean {
   );
 }
 
+/** «Chi sei»: chi ci scrive, nell'ordine del menu a tendina del form. */
+export const CATEGORIE_CONTATTO = [
+  "cittadino",
+  "giornalista",
+  "istituzione",
+  "sponsor",
+  "imprenditore",
+  "professionista",
+  "altro",
+] as const;
+
+export type CategoriaContatto = (typeof CATEGORIE_CONTATTO)[number];
+
+/** Etichetta italiana della categoria, per l'oggetto dell'email al CIR. */
+export const ETICHETTA_CATEGORIA: Record<CategoriaContatto, string> = {
+  cittadino: "Cittadino",
+  giornalista: "Giornalista",
+  istituzione: "Istituzione",
+  sponsor: "Sponsor",
+  imprenditore: "Imprenditore",
+  professionista: "Professionista",
+  altro: "Altro",
+};
+
+export function isCategoriaContatto(v: string): v is CategoriaContatto {
+  return (CATEGORIE_CONTATTO as readonly string[]).includes(v);
+}
+
 export type ContactFieldError =
   | "erroreNome"
   | "erroreNomeLungo"
   | "erroreEmail"
   | "erroreMessaggio"
-  | "erroreMessaggioLungo";
+  | "erroreMessaggioLungo"
+  | "erroreCategoria";
+
+type CampoContatto = "nome" | "email" | "messaggio" | "categoria";
 
 export function validaContatto(input: {
   nome: string;
   email: string;
   messaggio: string;
-}): Partial<Record<"nome" | "email" | "messaggio", ContactFieldError>> {
-  const errors: Partial<Record<"nome" | "email" | "messaggio", ContactFieldError>> =
-    {};
+  /** Facoltativo per compatibilità: se passato deve essere una categoria valida. */
+  categoria?: string;
+}): Partial<Record<CampoContatto, ContactFieldError>> {
+  const errors: Partial<Record<CampoContatto, ContactFieldError>> = {};
+  if (input.categoria !== undefined && !isCategoriaContatto(input.categoria))
+    errors.categoria = "erroreCategoria";
   if (input.nome.length < CONTACT_LIMITS.nomeMin) errors.nome = "erroreNome";
   else if (input.nome.length > CONTACT_LIMITS.nomeMax)
     errors.nome = "erroreNomeLungo";

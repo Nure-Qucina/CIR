@@ -5,13 +5,9 @@
   "municipio": "I",
   "quartiere": "Prati",
   "indirizzo": "Via Tolemaide 5",
-  "mostraIndirizzo": false,
+  "mostraIndirizzo": true,
   "lat": 41.90882,
   "lng": 12.45442,
   "servizi": [],
-  "lingueKhutba": [
-    "it",
-    "ar"
-  ],
   "contatti": {}
 }

@@ -2,11 +2,11 @@
   "nome": "Mercato Arabo",
   "bozza": false,
   "gruppo": "alimentari",
-  "tipo": "Mercato Etnico",
-  "quartiere": "Roma",
+  "tipo": "Alimentari e macelleria halal",
+  "quartiere": "Centocelle",
   "indirizzo": "Via degli Aceri 96",
   "foto": [],
-  "fiducia": "Il Mercato Arabo è uno storico punto di riferimento per chi cerca l'autenticità e i sapori del Maghreb. Il locale offre un ricco assortimento di prodotti alimentari di qualità, tra cui carne Halal fresca, spezie, legumi, oli e dolci tipici come i makroud. L'offerta si completa con articoli di artigianato tradizionale, come tajine e servizi da tè, e con prodotti di cosmetica naturale a base di olio di Argan e hennè.",
+  "fiducia": "Da oltre trent’anni la stessa famiglia porta a Centocelle i sapori del Maghreb e del Medio Oriente. Al banco c’è la macelleria halal; tra gli scaffali spezie, cous cous, tè, datteri e dolci come i makroud. E poi il souk: tajine, servizi da tè, henné, olio di argan e profumi arabi. Se non puoi passare, la spesa si fa anche online, con consegna gratuita sopra i 50 €.",
   "contatti": {
     "telefono": "06 2324 8002",
     "sito": "mercatoarabo.it",
@@ -16,5 +16,7 @@
     "en": {},
     "ar": {},
     "bn": {}
-  }
+  },
+  "copertina": "bottega",
+  "orari": "Lunedì-domenica 8:30-20"
 }

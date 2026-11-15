@@ -2,11 +2,11 @@
   "nome": "Ristorante Indiano Ambasciata",
   "bozza": false,
   "gruppo": "ristorazione",
-  "tipo": "Ristoante Indiano",
+  "tipo": "Cucina indiana",
   "quartiere": "Centocelle",
-  "indirizzo": "Via dei Pioppi, 3, 00172 Roma RM (Centocelle)",
+  "indirizzo": "Via dei Pioppi 3",
   "foto": [],
-  "fiducia": "Il Ristorante Indiano Ambasciata offre un viaggio nei sapori autentici dell'India. Gestito con passione e cura per il cliente, il locale propone un ricchissimo menu che spazia dai saporiti curry ai piatti tandoori, con un'ampia selezione di specialità tradizionali, incluse opzioni vegetariane e vegane, il tutto in un ambiente accogliente e curato.",
+  "fiducia": "«Ho realizzato un sogno»: così si presenta l’Ambasciata, in via dei Pioppi a Centocelle. In carta i grandi classici dell’India, dai curry ai piatti cotti nel tandoor, con molte proposte vegetariane e vegane. Da provare il vindaloo d’agnello e le lenticchie profumate alle spezie. C’è anche un menu italiano, per accontentare tutta la tavolata.",
   "contatti": {
     "telefono": "06 8438 8129",
     "sito": "ristoranteindianoambasciata.it",
@@ -16,5 +16,6 @@
     "en": {},
     "ar": {},
     "bn": {}
-  }
+  },
+  "copertina": "curry"
 }

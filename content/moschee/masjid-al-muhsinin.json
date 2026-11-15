@@ -3,15 +3,11 @@
   "bozza": false,
   "zona": "fuori",
   "municipio": "V",
-  "quartiere": "Santa Maria delle Mole (Marino)",
-  "indirizzo": "Viale della Repubblica 56",
-  "mostraIndirizzo": false,
+  "quartiere": "Santa Maria delle Mole",
+  "indirizzo": "Viale della Repubblica 40",
+  "mostraIndirizzo": true,
   "lat": 41.77126,
   "lng": 12.59636,
   "servizi": [],
-  "lingueKhutba": [
-    "it",
-    "ar"
-  ],
   "contatti": {}
 }

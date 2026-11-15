@@ -32,6 +32,7 @@ export async function Footer({ locale }: { locale: Locale }) {
           { href: "/moschee", label: tNav("moschee") },
           { href: "/sponsor", label: tNav("sponsor") },
           { href: "/professionisti", label: tNav("professionisti") },
+          { href: "/sportello-legale", label: tNav("sportello") },
         ]
       : []),
     { href: "/eventi", label: tNav("eventi") },

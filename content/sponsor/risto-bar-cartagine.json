@@ -2,10 +2,10 @@
   "nome": "Risto-bar Cartagine",
   "bozza": false,
   "gruppo": "ristorazione",
-  "tipo": "Cucina Tunisina",
+  "tipo": "Cucina tunisina",
   "indirizzo": "Via degli Aceri 116-118",
   "foto": [],
-  "fiducia": "Il Ristobar Cartagine è un autentico punto di riferimento per chi vuole gustare i sapori tradizionali della cucina tunisina e maghrebina. In un'atmosfera calda, familiare e pulita, il locale propone piatti tipici preparati con grande fedeltà alla tradizione, tra cui ottimi cous cous, tajine e specialità di carne.",
+  "fiducia": "A pochi passi dal Mercato Arabo, in via degli Aceri, il Cartagine porta in tavola la Tunisia di casa: cous cous, tajine e piatti di carne cucinati come si fa dall’altra parte del Mediterraneo. Un locale semplice, caldo e pulito, dove ci si siede come in famiglia.",
   "contatti": {
     "telefono": "324 622 0497",
     "instagram": "@ristorante.tunisino.cartagine"
@@ -14,5 +14,7 @@
     "en": {},
     "ar": {},
     "bn": {}
-  }
+  },
+  "quartiere": "Centocelle",
+  "copertina": "tajine"
 }

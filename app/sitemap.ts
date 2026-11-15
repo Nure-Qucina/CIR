@@ -140,6 +140,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           lastModified: now,
           priority: 0.7,
         }),
+        ...localizedEntries("/professionisti/candidati", ALL, {
+          lastModified: now,
+          priority: 0.5,
+        }),
+        ...localizedEntries("/sportello-legale", ALL, {
+          lastModified: now,
+          priority: 0.7,
+        }),
       ]
     : [];
 

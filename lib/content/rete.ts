@@ -2,9 +2,11 @@ import "server-only";
 import { cache } from "react";
 import { reader } from "./reader";
 import { routing, type Locale } from "@/i18n/routing";
+import { linkEsterno } from "./rete-link";
 import type {
   AreaProfessionisti,
   CodiceLingua,
+  CopertinaSponsor,
   GruppoSponsor,
   ServizioMoschea,
   Zona,
@@ -52,7 +54,6 @@ export type Moschea = {
   posizione?: { lat: number; lng: number };
   venerdi?: string;
   servizi: ServizioMoschea[];
-  lingueKhutba: CodiceLingua[];
   foto?: string;
   contatti: { telefono?: string; email?: string; sito?: string };
 };
@@ -78,9 +79,6 @@ function toMoschea(slug: string, e: Raw): Moschea {
         : undefined,
     venerdi: opt(e.venerdi),
     servizi: (Array.isArray(e.servizi) ? e.servizi : []) as ServizioMoschea[],
-    lingueKhutba: (Array.isArray(e.lingueKhutba)
-      ? e.lingueKhutba
-      : []) as CodiceLingua[],
     foto: opt(e.foto),
     contatti: {
       telefono: opt(c.telefono),
@@ -109,10 +107,14 @@ export type Sponsor = {
   indirizzo?: string;
   logo?: string;
   foto: string[];
+  /** Illustrazione della copertina quando non ci sono foto. */
+  copertina: Exclude<CopertinaSponsor, "auto">;
   fiducia: string;
   descrizione?: string;
   orari?: string;
   vantaggio?: string;
+  /** Il vantaggio in due parole, per il nastro della copertina. */
+  vantaggioBreve?: string;
   contatti: {
     telefono?: string;
     sito?: string;
@@ -131,10 +133,21 @@ function toSponsor(slug: string, e: Raw, locale: Locale): Sponsor {
   const orari = tradotto(e, "orari", e.orari, locale);
   const vantaggio = tradotto(e, "vantaggio", e.vantaggio, locale);
   const c = (e.contatti ?? {}) as Raw;
+  const gruppo = (str(e.gruppo) || "servizi") as GruppoSponsor;
+  const scelta = str(e.copertina) as CopertinaSponsor;
+  const copertina: Sponsor["copertina"] =
+    scelta && scelta !== "auto"
+      ? scelta
+      : gruppo === "ristorazione"
+        ? "tavola"
+        : gruppo === "alimentari"
+          ? "bottega"
+          : "valigetta";
   return {
     slug,
     nome: str(e.nome),
-    gruppo: (str(e.gruppo) || "servizi") as GruppoSponsor,
+    gruppo,
+    copertina,
     tipo: tipo.valore,
     quartiere: opt(e.quartiere),
     indirizzo: opt(e.indirizzo),
@@ -144,11 +157,12 @@ function toSponsor(slug: string, e: Raw, locale: Locale): Sponsor {
     descrizione: descrizione.valore || undefined,
     orari: orari.valore || undefined,
     vantaggio: vantaggio.valore || undefined,
+    vantaggioBreve: opt(e.vantaggioBreve),
     contatti: {
       telefono: opt(c.telefono),
-      sito: opt(c.sito),
-      instagram: opt(c.instagram),
-      facebook: opt(c.facebook),
+      sito: linkEsterno(opt(c.sito), "sito"),
+      instagram: linkEsterno(opt(c.instagram), "instagram"),
+      facebook: linkEsterno(opt(c.facebook), "facebook"),
     },
     ordine: num(e.ordine),
     isFallback: [tipo, fiducia, descrizione].some((x) => x.fallback),
@@ -215,6 +229,10 @@ export type Professionista = {
   lingue: CodiceLingua[];
   perche: string;
   descrizione?: string;
+  /** Gruppi di servizi (CAF, patronati, sportelli), in ordine. */
+  servizi: { titolo: string; gratuito: boolean; voci: string[] }[];
+  /** Loghi dei servizi con cui si lavora (es. CAF e patronato). */
+  marchi?: string;
   /** Assente se scaduta (validaFino nel passato) o non compilata. */
   agevolazione?: {
     breve: string;
@@ -228,6 +246,8 @@ export type Professionista = {
     email?: string;
     sito?: string;
     indirizzo?: string;
+    /** Righe degli orari di apertura (CAF, sportelli). */
+    orari: string[];
   };
   isFallback: boolean;
 };
@@ -273,6 +293,17 @@ function toProfessionista(
     lingue: (Array.isArray(e.lingue) ? e.lingue : []) as CodiceLingua[],
     perche: perche.valore,
     descrizione: descrizione.valore || undefined,
+    servizi: (Array.isArray(e.servizi) ? (e.servizi as Raw[]) : [])
+      .map((g) => ({
+        titolo: str(g.titolo),
+        gratuito: Boolean(g.gratuito),
+        voci: str(g.voci)
+          .split("\n")
+          .map((s) => s.trim())
+          .filter(Boolean),
+      }))
+      .filter((g) => g.titolo && g.voci.length > 0),
+    marchi: opt(e.marchi),
     agevolazione:
       breve && !scaduta
         ? {
@@ -291,6 +322,10 @@ function toProfessionista(
       email: opt(c.email),
       sito: opt(c.sito),
       indirizzo: opt(c.indirizzo),
+      orari: str(c.orari)
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean),
     },
     isFallback: [ruolo, perche, descrizione].some((x) => x.fallback),
   };

@@ -1,14 +1,13 @@
 {
   "nome": "Moschea Iqra",
   "bozza": false,
-  "zona": "est",
+  "zona": "fuori",
   "municipio": "V",
-  "indirizzo": "via Largo San Lorenzo 61",
-  "mostraIndirizzo": false,
+  "indirizzo": "Ingresso da un vicolo vicino a viale San Lorenzo: segui il punto sulla mappa",
+  "mostraIndirizzo": true,
   "servizi": [],
-  "lingueKhutba": [
-    "it",
-    "ar"
-  ],
-  "contatti": {}
+  "contatti": {},
+  "quartiere": "Tor San Lorenzo (Ardea)",
+  "lat": 41.56573,
+  "lng": 12.53888
 }

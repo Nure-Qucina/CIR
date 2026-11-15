@@ -8,7 +8,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { ILLUSTRAZIONI } from "@/lib/carta";
 import { cn } from "@/lib/utils/cn";
 
-/** Le tre sezioni de «La rete», in ordine: usate dal pannello e dal menu mobile. */
+/** Le quattro sezioni de «La rete», in ordine: usate dal pannello e dal menu mobile. */
 export const SEZIONI_RETE = [
   {
     href: "/moschee",
@@ -34,12 +34,20 @@ export const SEZIONI_RETE = [
     breve: "professionistiBreve",
     img: ILLUSTRAZIONI.valigetta,
   },
+  {
+    href: "/sportello-legale",
+    chiave: "sportello",
+    desc: "sportelloDesc",
+    cta: "sportelloCta",
+    breve: "sportelloBreve",
+    img: ILLUSTRAZIONI.megafono,
+  },
 ] as const;
 
 /**
  * Voce «La rete» del menu desktop: niente freccia (scelta di design), si
  * apre al passaggio del mouse o al click/tap e mostra un pannello largo
- * quanto l'header con le tre sezioni illustrate.
+ * quanto l'header con le quattro sezioni illustrate.
  * Accessibile: bottone con aria-expanded/aria-controls, Esc chiude e
  * riporta il focus, click fuori chiude, ogni link chiude il pannello.
  * Il pannello è `absolute` rispetto all'header (sticky = posizionato).
@@ -131,7 +139,7 @@ export function ReteMenu() {
         hidden={!open}
         className="bg-cream-50 border-border absolute inset-x-0 top-full border-b shadow-[0_22px_40px_-24px_rgb(42_31_14/0.5)]"
       >
-        <ul className="mx-auto grid max-w-6xl grid-cols-3 gap-6 px-4 py-8 sm:px-6">
+        <ul className="mx-auto grid max-w-6xl grid-cols-4 gap-5 px-4 py-8 sm:px-6">
           {SEZIONI_RETE.map((s) => {
             const corrente = pathname.startsWith(s.href);
             return (

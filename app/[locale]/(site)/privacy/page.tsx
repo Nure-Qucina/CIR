@@ -13,7 +13,7 @@ import { routing, type Locale } from "@/i18n/routing";
 import { buildAlternates, buildOgLocale } from "@/lib/seo/metadata";
 
 /** Da aggiornare a ogni modifica sostanziale del testo. */
-const ULTIMO_AGGIORNAMENTO = "6 novembre 2026";
+const ULTIMO_AGGIORNAMENTO = "15 novembre 2026";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -181,8 +181,9 @@ export default async function PrivacyCookiePage({
               <ul className="text-ink-soft mt-3 list-disc space-y-2 ps-5 [&_a]:font-medium [&_a]:text-teal-700 [&_a]:underline [&_a]:underline-offset-4">
                 <li>
                   Raccogliamo solo i dati che ci dai tu (modulo contatti,
-                  newsletter, donazioni) e i dati tecnici indispensabili al
-                  funzionamento del sito.
+                  candidature, segnalazioni allo sportello legale, newsletter,
+                  donazioni) e i dati tecnici indispensabili al funzionamento
+                  del sito.
                 </li>
                 <li>
                   Non vendiamo i tuoi dati e non li usiamo per pubblicità o
@@ -266,7 +267,54 @@ export default async function PrivacyCookiePage({
                 obbligo="I campi del modulo servono per risponderti: senza, non possiamo farlo."
               />
 
-              <h3>2.3 Newsletter</h3>
+              <h3>2.3 Candidature dei professionisti</h3>
+              <p>
+                Se sei un professionista e ti candidi a entrare nella rete del
+                CIR dalla pagina «Candidati», la candidatura ci arriva per
+                email tramite il servizio Resend. La scheda pubblica sul sito
+                la prepariamo solo dopo averti conosciuto e con il tuo accordo.
+              </p>
+              <Scheda
+                dati="Nome e cognome, email, telefono (facoltativo), professione, zona, sito o profilo (facoltativo), le motivazioni e l’eventuale agevolazione che proponi."
+                perche="Valutare la candidatura, ricontattarti e, se decidiamo insieme di collaborare, preparare la tua scheda nella rete."
+                base="La tua richiesta di entrare nella rete (art. 6, par. 1, lett. b GDPR)."
+                durata="Il tempo necessario a valutare la candidatura e poi non oltre 24 mesi dall’ultimo scambio, salvo che la collaborazione sia in corso."
+                obbligo="Nome, email, professione e motivazioni servono per valutare la candidatura: senza, non possiamo farlo."
+              />
+
+              <h3 id="segnalazioni" className="scroll-mt-28">
+                2.4 Segnalazioni allo sportello legale
+              </h3>
+              <p>
+                Dalla pagina «Sportello legale» puoi raccontarci una
+                discriminazione che hai subito. La segnalazione, con gli
+                eventuali allegati, ci arriva in un’unica email tramite il
+                servizio Resend ed è letta solo da un referente del CIR
+                incaricato, tenuto alla riservatezza. Il sito non ne conserva
+                copia: non resta in archivi o database del sito.
+              </p>
+              <p>
+                Una segnalazione può contenere dati che il GDPR considera
+                particolari, come l’origine etnica, le convinzioni religiose o
+                la salute, e dati su altre persone coinvolte. Per questo ti
+                chiediamo un consenso esplicito e ti invitiamo a scrivere solo
+                ciò che serve a capire l’accaduto. Non pubblichiamo la
+                segnalazione e non la comunichiamo a terzi (ad esempio a un
+                avvocato della rete o alle autorità) senza il tuo accordo, salvo
+                obblighi di legge. Se lo autorizzi con l’apposita casella,
+                possiamo citare il caso in forma anonima, senza alcun elemento
+                che permetta di riconoscerti, in statistiche e comunicazioni
+                pubbliche contro le discriminazioni.
+              </p>
+              <Scheda
+                dati="Nome e cognome, email, telefono (facoltativo), data e luogo dell’accaduto, ambito (facoltativo), il tuo racconto e gli eventuali allegati (documenti, foto, schermate)."
+                perche="Ascoltarti, ricontattarti, aiutarti a capire come muoverti ed eventualmente metterti in contatto con un avvocato; se lo autorizzi, raccogliere i casi in forma anonima per chiedere risposte alle istituzioni."
+                base="Il tuo consenso esplicito (art. 6, par. 1, lett. a e art. 9, par. 2, lett. a GDPR), che puoi revocare in ogni momento scrivendoci; la revoca non vale per il trattamento già svolto."
+                durata="Il tempo necessario a seguire il caso e poi non oltre 24 mesi dall’ultimo contatto, salvo che servano per tutelare un diritto in giudizio. Le statistiche anonime possono essere conservate più a lungo."
+                obbligo="La segnalazione è volontaria. Nome, email, data, luogo, racconto e consenso servono per prenderla in carico."
+              />
+
+              <h3>2.5 Newsletter</h3>
               <p>
                 Puoi iscriverti alla newsletter dalla home page oppure, con una
                 casella facoltativa e non preselezionata, dal modulo di
@@ -291,7 +339,7 @@ export default async function PrivacyCookiePage({
                 obbligo="No, è facoltativo. Per iscriverti devi avere almeno 14 anni."
               />
 
-              <h3>2.4 Donazioni online</h3>
+              <h3>2.6 Donazioni online</h3>
               <p>
                 Se fai una donazione dal sito, raccogliamo i dati del modulo e
                 il pagamento viene gestito da Stripe. I dati della carta o del
@@ -358,7 +406,7 @@ export default async function PrivacyCookiePage({
                 obbligo="Sì: i dati del modulo servono per effettuare la donazione e inviarti la conferma."
               />
 
-              <h3>2.5 Statistiche di visita (solo con il tuo consenso)</h3>
+              <h3>2.7 Statistiche di visita (solo con il tuo consenso)</h3>
               <p>
                 Se accetti le statistiche nel banner, usiamo Vercel Web
                 Analytics e Vercel Speed Insights per sapere quante persone
@@ -420,7 +468,8 @@ export default async function PrivacyCookiePage({
                 </li>
                 <li>
                   <strong>Cloudflare, Inc.</strong> (Stati Uniti): verifica
-                  anti-abuso sul modulo di donazione.
+                  anti-abuso sui moduli del sito (donazioni, contatti,
+                  candidature, segnalazioni).
                 </li>
                 <li>
                   <strong>Upstash, Inc.</strong> (Stati Uniti): limite ai
@@ -428,7 +477,8 @@ export default async function PrivacyCookiePage({
                 </li>
                 <li>
                   <strong>Resend</strong> (Stati Uniti): invio delle email del
-                  modulo contatti e delle conferme di donazione.
+                  modulo contatti, delle candidature, delle segnalazioni allo
+                  sportello legale e delle conferme di donazione.
                 </li>
                 <li>
                   <strong>Brevo</strong> (Francia): gestione e invio della

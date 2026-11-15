@@ -2,23 +2,37 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { Globe, MapPin, Phone } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { CoverImage } from "@/components/ui/CoverImage";
 import { GRUPPI_SPONSOR } from "@/lib/content/rete-opzioni";
 import type { Sponsor } from "@/lib/content/rete";
+import { mapsUrl, telHref } from "@/lib/content/rete-link";
+import { InstagramIcon } from "@/components/ui/SocialIcons";
 import { Chip } from "./Chip";
-import { Monogramma } from "./Monogramma";
+import { CopertinaSponsor } from "./CopertinaSponsor";
 
-/** Vetrina degli sponsor: filtro per categoria + card con foto, tutte alla pari. */
+/**
+ * Vetrina delle attività convenzionate (scelta «C», 15/11/2026): copertine
+ * alte come un post, nome sopra la foto o l'illustrazione, agevolazione sul
+ * nastro arancione. Sotto, poche righe di racconto e i contatti a portata di
+ * dito, senza dover aprire la scheda.
+ *
+ * Tutta la card porta alla scheda (link «stirato» sul titolo); i pulsanti dei
+ * contatti stanno sopra e restano cliccabili da soli.
+ */
 export function SponsorElenco({ sponsor }: { sponsor: Sponsor[] }) {
   const t = useTranslations("rete.sponsor");
   const [gruppo, setGruppo] = useState<string>("tutti");
+
   const presenti = GRUPPI_SPONSOR.filter((g) =>
     sponsor.some((s) => s.gruppo === g.value),
   );
   const lista = sponsor.filter(
     (s) => gruppo === "tutti" || s.gruppo === gruppo,
   );
+
+  const icona =
+    "relative z-10 grid h-11 w-11 place-items-center rounded-xl bg-cream-dark text-ink transition-colors hover:bg-cream-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal";
 
   return (
     <div className="flex flex-col gap-6">
@@ -43,44 +57,98 @@ export function SponsorElenco({ sponsor }: { sponsor: Sponsor[] }) {
         </div>
       )}
 
-      <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 [&>li]:min-w-0">
-        {lista.map((s) => (
-          <li key={s.slug}>
-            <Link
-              href={`/sponsor/${s.slug}`}
-              className="foglio group flex h-full flex-col overflow-hidden"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <CoverImage
-                  src={s.foto[0]}
-                  alt={t("fotoDi", { nome: s.nome })}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="transition-transform duration-300 group-hover:scale-[1.03]"
-                />
-                <span className="absolute start-3 top-3 rounded-full shadow-[0_2px_8px_rgb(42_31_14/0.25)]">
-                  <Monogramma nome={s.nome} src={s.logo} size={46} />
-                </span>
-              </div>
-              <div className="flex flex-1 flex-col gap-1.5 px-4 pt-4 pb-5">
-                <span className="self-start rounded-full bg-teal-100 px-2.5 py-0.5 text-xs font-bold text-teal-800">
-                  {s.tipo}
-                </span>
-                <h2 className="text-ink text-lg font-bold group-hover:underline group-hover:underline-offset-4">
-                  {s.nome}
-                </h2>
-                {s.quartiere && (
-                  <p className="text-ink-soft text-sm">{s.quartiere}</p>
-                )}
-                {s.vantaggio && (
-                  <p className="mt-1 text-sm font-bold text-orange-700">
-                    {s.vantaggio}
+      <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 [&>li]:min-w-0">
+        {lista.map((s, i) => {
+          const indicazioni = s.indirizzo
+            ? mapsUrl({ nome: s.nome, indirizzo: s.indirizzo })
+            : undefined;
+          return (
+            <li key={s.slug}>
+              <article className="foglio group relative flex h-full flex-col overflow-hidden">
+                <CopertinaSponsor
+                  s={s}
+                  priority={i < 2}
+                  nastro={
+                    s.vantaggio
+                      ? s.vantaggioBreve || t("agevolazioneCir")
+                      : undefined
+                  }
+                >
+                  <p className="text-[11px] font-bold tracking-[0.16em] uppercase opacity-90">
+                    {[s.tipo, s.quartiere].filter(Boolean).join(" · ")}
                   </p>
-                )}
-              </div>
-            </Link>
-          </li>
-        ))}
+                  <h2 className="mt-1 text-[22px] leading-tight font-extrabold">
+                    <Link
+                      href={`/sponsor/${s.slug}`}
+                      className="after:absolute after:inset-0 after:z-0 focus-visible:underline focus-visible:outline-none group-hover:underline group-hover:underline-offset-4"
+                    >
+                      {s.nome}
+                    </Link>
+                  </h2>
+                </CopertinaSponsor>
+
+                <div className="flex flex-1 flex-col gap-3 px-4 pt-3.5 pb-4">
+                  {s.fiducia && (
+                    <p className="text-ink-soft line-clamp-3 text-[15px] leading-snug">
+                      {s.fiducia}
+                    </p>
+                  )}
+                  {s.vantaggio && (
+                    <p className="text-sm leading-snug font-bold text-orange-700">
+                      {s.vantaggio}
+                    </p>
+                  )}
+                  <div className="mt-auto flex flex-wrap gap-2 pt-1">
+                    {s.contatti.telefono && (
+                      <a
+                        href={telHref(s.contatti.telefono)}
+                        aria-label={t("chiamaNome", { nome: s.nome })}
+                        className={icona}
+                      >
+                        <Phone size={18} aria-hidden />
+                      </a>
+                    )}
+                    {indicazioni && (
+                      <a
+                        href={indicazioni}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t("indicazioniNome", { nome: s.nome })}
+                        className={icona}
+                      >
+                        <MapPin size={18} aria-hidden />
+                      </a>
+                    )}
+                    {s.contatti.instagram && (
+                      <a
+                        href={s.contatti.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t("instagramNome", { nome: s.nome })}
+                        className={icona}
+                      >
+                        <InstagramIcon size={18} />
+                      </a>
+                    )}
+                    {s.contatti.sito && (
+                      <a
+                        href={s.contatti.sito}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={t("sitoNome", { nome: s.nome })}
+                        className={icona}
+                      >
+                        <Globe size={18} aria-hidden />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </li>
+          );
+        })}
       </ul>
+
       {lista.length === 0 && (
         <p className="text-ink-soft">{t("nessunRisultato")}</p>
       )}

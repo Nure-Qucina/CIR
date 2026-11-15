@@ -1,0 +1,73 @@
+{
+  "nome": "Amici del Mondo Onlus",
+  "bozza": true,
+  "area": "caf",
+  "tipo": "azienda",
+  "immagine": "/images/professionisti/amici-del-mondo/immagine.jpg",
+  "ruolo": "CAF UCI e Patronato ENAC",
+  "ambiti": "ISEE, assegno unico e bonus\nNASpI e disoccupazione\nPensioni, invalidità e Legge 104\n730 e Modello Redditi\nPermesso di soggiorno e cittadinanza",
+  "zona": "Roma",
+  "inStudio": true,
+  "online": false,
+  "albo": "Sportello convenzionato con CAF UCI e Patronato ENAC",
+  "lingue": [
+    "it"
+  ],
+  "perche": "Pratiche che spesso spaventano, come ISEE, bonus, NASpI, pensioni e invalidità, qui si fanno gratis. E si può chiedere anche la dieta halal nelle mense scolastiche.",
+  "descrizione": "Amici del Mondo Onlus è un’associazione che offre alla comunità uno sportello di assistenza fiscale e previdenziale, in convenzione con il CAF UCI e con il Patronato ENAC (Ente Nazionale Assistenza Cittadino).\n\nMolti servizi sono completamente gratuiti: ISEE e bonus, disoccupazione, pensioni, invalidità e Legge 104, le agevolazioni per la scuola e per i trasporti. Altre pratiche, come il 730, i contratti d’affitto e il permesso di soggiorno, sono a pagamento.\n\nPrima di andare, prendi appuntamento e chiedi quali documenti portare.",
+  "servizi": [
+    {
+      "titolo": "Famiglia, bonus e sostegni economici",
+      "gratuito": true,
+      "voci": "ISEE\nAssegno unico\nBonus natalità\nBonus studenti\nTutti i bonus, gli aiuti e le agevolazioni, anche i nuovi contributi di Stato, Regione e Comune, secondo requisiti e scadenze"
+    },
+    {
+      "titolo": "Scuola e trasporti",
+      "gratuito": true,
+      "voci": "Richiesta di dieta halal nelle mense scolastiche\nAgevolazione tariffaria per la ristorazione scolastica\nAgevolazione tariffaria per il trasporto scolastico\nAgevolazione tariffaria per il trasporto pubblico"
+    },
+    {
+      "titolo": "Disoccupazione e tutela del lavoro",
+      "gratuito": true,
+      "voci": "NASpI\nDIS-COLL\nDisoccupazione agricola\nCongedo parentale\nCongedo straordinario\nFondo di garanzia"
+    },
+    {
+      "titolo": "Pensioni e disabilità",
+      "gratuito": true,
+      "voci": "Pensione\nIndennità di frequenza\nAssegno sociale\nInvalidità civile\nIndennità di accompagnamento\nRiconoscimento della Legge 104\nPermessi Legge 104"
+    },
+    {
+      "titolo": "Servizi fiscali",
+      "gratuito": false,
+      "voci": "Modello 730\nModello Redditi (ex Modello Unico)"
+    },
+    {
+      "titolo": "Immobili e locazioni",
+      "gratuito": false,
+      "voci": "Registrazione dei contratti di locazione\nVisure catastali"
+    },
+    {
+      "titolo": "Attività e imprese",
+      "gratuito": false,
+      "voci": "Apertura e chiusura di ditte individuali"
+    },
+    {
+      "titolo": "Lavoro",
+      "gratuito": false,
+      "voci": "Dimissioni volontarie o per giusta causa"
+    },
+    {
+      "titolo": "Immigrazione e cittadinanza",
+      "gratuito": false,
+      "voci": "Rilascio, rinnovo e conversione del permesso di soggiorno\nPermesso di soggiorno UE per soggiornanti di lungo periodo (ex carta di soggiorno): rilascio e aggiornamento\nRicongiungimento familiare\nDomanda di cittadinanza italiana\nPrenotazione del test di italiano A2 per il permesso UE di lungo periodo"
+    }
+  ],
+  "marchi": "/images/professionisti/amici-del-mondo/marchi.jpg",
+  "agevolazione": {},
+  "contatti": {},
+  "traduzioni": {
+    "en": {},
+    "ar": {},
+    "bn": {}
+  }
+}

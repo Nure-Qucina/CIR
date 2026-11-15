@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ProfessionistiElenco } from "@/components/rete/ProfessionistiElenco";
-import { SezioneVuota } from "@/components/rete/SezioneVuota";
+import { Invito } from "@/components/rete/Invito";
 import { getProfessionisti } from "@/lib/content/rete";
 import { routing, type Locale } from "@/i18n/routing";
 import { buildAlternates, buildOgLocale } from "@/lib/seo/metadata";
@@ -70,14 +70,13 @@ export default async function ProfessionistiPage({
         illustrazione="valigetta"
       />
       <Container className="flex flex-col gap-10 pb-16">
-        {professionisti.length > 0 ? (
-          <ProfessionistiElenco professionisti={professionisti} />
-        ) : (
-          <SezioneVuota titolo={t("vuotoTitolo")} testo={t("vuotoTesto")} />
-        )}
-        <p className="text-ink-soft border-orange max-w-3xl border-s-[3px] ps-4 font-serif text-[15px] italic">
-          {t("disclaimer")}
-        </p>
+        <ProfessionistiElenco professionisti={professionisti} />
+        <Invito
+          titolo={t("invitoTitolo")}
+          testo={t("invitoTesto")}
+          cta={t("invitoCta")}
+          href="/professionisti/candidati"
+        />
       </Container>
     </main>
   );

@@ -5,13 +5,9 @@
   "municipio": "IV",
   "quartiere": "Tiburtino",
   "indirizzo": "Via dei Durantini 98",
-  "mostraIndirizzo": false,
+  "mostraIndirizzo": true,
   "lat": 41.91181,
   "lng": 12.54219,
   "servizi": [],
-  "lingueKhutba": [
-    "it",
-    "ar"
-  ],
   "contatti": {}
 }

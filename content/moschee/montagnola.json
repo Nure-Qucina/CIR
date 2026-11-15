@@ -1,17 +1,13 @@
 {
-  "nome": "Montagnola",
+  "nome": "Masjid Baitul Mukarram",
   "bozza": false,
   "zona": "sud",
   "municipio": "VIII",
   "quartiere": "Montagnola",
-  "indirizzo": "Via Aristide Leonori 64",
+  "indirizzo": "Via Aristide Leonori 94",
   "mostraIndirizzo": true,
-  "lat": 41.84968,
-  "lng": 12.48754,
+  "lat": 41.84717,
+  "lng": 12.49025,
   "servizi": [],
-  "lingueKhutba": [
-    "it",
-    "ar"
-  ],
   "contatti": {}
 }

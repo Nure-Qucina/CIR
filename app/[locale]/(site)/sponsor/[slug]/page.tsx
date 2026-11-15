@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { CoverImage } from "@/components/ui/CoverImage";
+import { CopertinaSponsor } from "@/components/rete/CopertinaSponsor";
 import { LangBadge } from "@/components/ui/LangBadge";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonLd";
@@ -131,9 +131,14 @@ export default async function SponsorSchedaPage({
             ))}
           </div>
         ) : (
-          <div className="relative aspect-[21/9] overflow-hidden rounded-md">
-            <CoverImage src={null} alt={t("fotoDi", { nome: s.nome })} />
-          </div>
+          <CopertinaSponsor
+            s={s}
+            variante="hero"
+            priority
+            nastro={
+              s.vantaggio ? s.vantaggioBreve || t("agevolazioneCir") : undefined
+            }
+          />
         )}
 
         <div className="flex flex-wrap items-start gap-x-12 gap-y-8">
@@ -170,6 +175,22 @@ export default async function SponsorSchedaPage({
           </article>
 
           <aside className="flex flex-[1_1_320px] flex-col gap-4">
+            {s.vantaggio && (
+              <div className="flex flex-col gap-1.5 rounded-md border-2 border-dashed border-orange-500 bg-orange-100 px-6 py-5">
+                <p className="text-xs font-extrabold tracking-[0.16em] text-orange-700 uppercase">
+                  {t("perLaComunita")}
+                </p>
+                {s.vantaggioBreve && (
+                  <p className="text-ink text-4xl leading-none font-extrabold">
+                    {s.vantaggioBreve}
+                  </p>
+                )}
+                <p className="text-ink text-base leading-snug font-semibold">
+                  {s.vantaggio}
+                </p>
+                <p className="text-sm text-orange-800">{t("diCheVieni")}</p>
+              </div>
+            )}
             <div className="foglio flex flex-col gap-4 p-6 text-[15px]">
               <h2 className="text-ink text-lg font-extrabold">
                 {t("informazioni")}
@@ -248,16 +269,6 @@ export default async function SponsorSchedaPage({
                 )}
               </div>
             </div>
-            {s.vantaggio && (
-              <div className="bg-teal text-cream flex flex-col gap-1 rounded-md px-6 py-5">
-                <p className="text-xs font-bold tracking-[0.16em] uppercase">
-                  {t("perLaComunita")}
-                </p>
-                <p className="text-lg font-extrabold text-white">
-                  {s.vantaggio}
-                </p>
-              </div>
-            )}
           </aside>
         </div>
 
@@ -266,10 +277,11 @@ export default async function SponsorSchedaPage({
             <h2 className="text-ink text-xl font-extrabold">{t("altri")}</h2>
             <ul className="grid gap-4 sm:grid-cols-3">
               {altri.map((a) => (
-                <li key={a.slug}>
+                <li key={a.slug} className="min-w-0">
+                  {/* h-full: tutte le card della riga alte uguali anche se un nome va a capo */}
                   <Link
                     href={`/sponsor/${a.slug}`}
-                    className="foglio hover:bg-cream flex items-center gap-3 p-4"
+                    className="foglio hover:bg-cream flex h-full items-center gap-3 p-4"
                   >
                     <Monogramma nome={a.nome} src={a.logo} size={46} />
                     <span className="flex min-w-0 flex-col">

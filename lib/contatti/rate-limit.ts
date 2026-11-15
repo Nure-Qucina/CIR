@@ -11,10 +11,15 @@ export type LimiteDeps = {
   secret: string | null;
   production: boolean;
   /** Crea il limiter (in produzione: Upstash). Iniettabile nei test. */
-  creaLimiter?: () => Promise<Limiter>;
+  creaLimiter?: (ambito: string) => Promise<Limiter>;
+  /**
+   * Modulo a cui si applica il limite: «contatti» (predefinito),
+   * «candidature», «segnalazioni». Ogni modulo ha il suo conteggio.
+   */
+  ambito?: string;
 };
 
-async function creaUpstashLimiter(): Promise<Limiter> {
+async function creaUpstashLimiter(ambito: string): Promise<Limiter> {
   const [{ Ratelimit }, { Redis }] = await Promise.all([
     import("@upstash/ratelimit"),
     import("@upstash/redis"),
@@ -25,7 +30,7 @@ async function creaUpstashLimiter(): Promise<Limiter> {
       CONTACT_RATE_LIMIT.max,
       CONTACT_RATE_LIMIT.window,
     ),
-    prefix: "cir:contatti:ip",
+    prefix: `cir:${ambito}:ip`,
     analytics: false,
   });
 }
@@ -34,9 +39,13 @@ async function creaUpstashLimiter(): Promise<Limiter> {
  * Chiave del limite: HMAC dell'IP con un segreto server, come le donazioni
  * (hashedLimiterKey). Un hash semplice si invertirebbe provando tutti gli IPv4.
  */
-export function chiaveLimite(secret: string, ip: string): string {
+export function chiaveLimite(
+  secret: string,
+  ip: string,
+  ambito = "contatti",
+): string {
   return createHmac("sha256", secret)
-    .update(`contatti:ip:${ip}`)
+    .update(`${ambito}:ip:${ip}`)
     .digest("hex")
     .slice(0, 32);
 }
@@ -55,8 +64,11 @@ export async function controllaLimiteContatti(
     return deps.production ? "nonDisponibile" : "ok";
   }
   try {
-    const limiter = await (deps.creaLimiter ?? creaUpstashLimiter)();
-    return (await limiter.limit(chiaveLimite(deps.secret, ip))).success ? "ok" : "limite";
+    const ambito = deps.ambito ?? "contatti";
+    const limiter = await (deps.creaLimiter ?? creaUpstashLimiter)(ambito);
+    return (await limiter.limit(chiaveLimite(deps.secret, ip, ambito))).success
+      ? "ok"
+      : "limite";
   } catch {
     return deps.production ? "nonDisponibile" : "ok";
   }

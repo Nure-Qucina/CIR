@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Mail, Phone, MapPin, Info } from "lucide-react";
+import { ArrowRight, Mail, Phone, MapPin, Info } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -22,7 +23,7 @@ export async function generateMetadata({
   return {
     title: "Contatti",
     description:
-      "Scrivi alla Comunità Islamica di Roma. Per giornalisti, istituzioni e cittadini: dialogo, collaborazioni e richieste di informazioni.",
+      "Scrivi alla Comunità Islamica di Roma. Per cittadini, giornalisti, istituzioni, sponsor, imprenditori e professionisti: dialogo, collaborazioni e richieste di informazioni.",
     alternates: buildAlternates("/contatti", locale as Locale),
     openGraph: buildOgLocale(locale as Locale),
   };
@@ -154,6 +155,38 @@ export default async function ContattiPage({
                 {t("giornalistaBody")}
               </p>
             </div>
+
+            <ul className="flex flex-col gap-3">
+              {[
+                {
+                  href: "/sportello-legale",
+                  titolo: t("rimandoSportello"),
+                  testo: t("rimandoSportelloTesto"),
+                },
+                {
+                  href: "/professionisti/candidati",
+                  titolo: t("rimandoCandidatura"),
+                  testo: t("rimandoCandidaturaTesto"),
+                },
+              ].map((r) => (
+                <li key={r.href}>
+                  <Link
+                    href={r.href}
+                    className="foglio group flex items-center justify-between gap-4 p-5"
+                  >
+                    <span className="flex flex-col gap-1">
+                      <span className="text-ink font-bold">{r.titolo}</span>
+                      <span className="text-ink-soft text-sm">{r.testo}</span>
+                    </span>
+                    <ArrowRight
+                      size={18}
+                      className="shrink-0 text-teal-700 transition-transform group-hover:translate-x-0.5 rtl:rotate-180"
+                      aria-hidden
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </aside>
         </div>
       </Container>

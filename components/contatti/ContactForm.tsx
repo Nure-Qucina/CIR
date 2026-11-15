@@ -12,6 +12,7 @@ import {
 import { cn } from "@/lib/utils/cn";
 import { TurnstileField } from "@/components/donazioni/TurnstileField";
 import {
+  CATEGORIE_CONTATTO,
   CONTACT_LIMITS,
   CONTACT_TURNSTILE_ACTION,
   CONTACT_TURNSTILE_FIELD,
@@ -81,6 +82,39 @@ export function ContactForm() {
           <p className="text-ink">{state.message}</p>
         </div>
       )}
+
+      <div>
+        <label htmlFor="categoria" className="text-sm font-semibold text-ink">
+          {t("categoriaLabel")}
+        </label>
+        <select
+          id="categoria"
+          name="categoria"
+          defaultValue=""
+          required
+          aria-invalid={Boolean(state.errors?.categoria)}
+          aria-describedby={state.errors?.categoria ? "categoria-err" : undefined}
+          className={cn(
+            fieldBase,
+            "appearance-auto",
+            state.errors?.categoria ? "border-orange-400" : "border-border",
+          )}
+        >
+          <option value="" disabled>
+            {t("categoriaScegli")}
+          </option>
+          {CATEGORIE_CONTATTO.map((c) => (
+            <option key={c} value={c}>
+              {t(`categorie.${c}`)}
+            </option>
+          ))}
+        </select>
+        {state.errors?.categoria && (
+          <p id="categoria-err" className="mt-1 text-sm text-orange-700">
+            {state.errors.categoria}
+          </p>
+        )}
+      </div>
 
       <div>
         <label htmlFor="nome" className="text-sm font-semibold text-ink">

@@ -6,6 +6,7 @@ import {
   LINGUE as LINGUE_RO,
   GRUPPI_SPONSOR as GRUPPI,
   AREE_PROFESSIONISTI as AREE,
+  COPERTINE_SPONSOR as COPERTINE_SPONSOR_RO,
 } from "./lib/content/rete-opzioni";
 
 // Keystatic vuole array mutabili: copie delle opzioni condivise col sito.
@@ -14,6 +15,7 @@ const SERVIZI_MOSCHEA = SERVIZI.map((o) => ({ ...o }));
 const LINGUE = LINGUE_RO.map((o) => ({ ...o }));
 const GRUPPI_SPONSOR = GRUPPI.map((o) => ({ ...o }));
 const AREE_PROFESSIONISTI = AREE.map((o) => ({ ...o }));
+const COPERTINE = COPERTINE_SPONSOR_RO.map((o) => ({ ...o }));
 
 /**
  * Configurazione Keystatic — CMS git-based.
@@ -496,11 +498,6 @@ export default config({
           options: SERVIZI_MOSCHEA,
           defaultValue: [],
         }),
-        lingueKhutba: fields.multiselect({
-          label: "Lingue della khutba",
-          options: LINGUE,
-          defaultValue: ["it", "ar"],
-        }),
         foto: fields.image({
           label: "Foto",
           description: "Facoltativa.",
@@ -584,6 +581,13 @@ export default config({
             validation: { length: { max: 6 } },
           },
         ),
+        copertina: fields.select({
+          label: "Illustrazione di copertina (se mancano le foto)",
+          description:
+            "Finché non ci sono foto, la card mostra questa illustrazione su sfondo colorato.",
+          options: COPERTINE,
+          defaultValue: "auto",
+        }),
         fiducia: fields.text({
           label: "Perché ci fidiamo (IT)",
           description: "Una o due frasi, scritte dal CIR.",
@@ -605,6 +609,12 @@ export default config({
           label: "Vantaggio per la comunità (IT)",
           description: "Facoltativo. Es. «−10% presentandoti come CIR».",
           validation: { isRequired: false },
+        }),
+        vantaggioBreve: fields.text({
+          label: "Vantaggio in due parole (nastro)",
+          description:
+            "Facoltativo, brevissimo: compare sul nastro arancione della copertina. Es. «−10%», «Tè offerto».",
+          validation: { length: { min: 0, max: 18 } },
         }),
         contatti: fields.object(
           {
@@ -684,7 +694,9 @@ export default config({
           defaultValue: false,
         }),
         area: fields.select({
-          label: "Area",
+          label: "Categoria",
+          description:
+            "Il riquadro in cui compare nel filtro. CAF e Patronato: scegli «Azienda o studio» qui sotto.",
           options: AREE_PROFESSIONISTI,
           defaultValue: "legale",
         }),
@@ -752,6 +764,39 @@ export default config({
           multiline: true,
           validation: { isRequired: false },
         }),
+        servizi: fields.array(
+          fields.object({
+            titolo: fields.text({
+              label: "Gruppo (IT)",
+              description: "Es. «Famiglia, bonus e sostegni economici».",
+            }),
+            gratuito: fields.checkbox({
+              label: "Servizi gratuiti",
+              description: "Se attivo, il gruppo compare tra i servizi gratuiti.",
+              defaultValue: true,
+            }),
+            voci: fields.text({
+              label: "Servizi (IT)",
+              description: "Uno per riga.",
+              multiline: true,
+            }),
+          }),
+          {
+            label: "Elenco dei servizi (per CAF, patronati, sportelli)",
+            description:
+              "Facoltativo. Compare nella scheda diviso tra gratuiti e a pagamento.",
+            itemLabel: (props) =>
+              `${props.fields.gratuito.value ? "Gratis" : "A pagamento"} · ${props.fields.titolo.value || "Gruppo"}`,
+          },
+        ),
+        marchi: fields.image({
+          label: "Marchi dei servizi",
+          description:
+            "Facoltativo. Es. i loghi del CAF e del patronato con cui si lavora: compaiono sotto l'elenco dei servizi.",
+          directory: "public/images/professionisti",
+          publicPath: "/images/professionisti",
+          validation: { isRequired: false },
+        }),
         agevolazione: fields.object(
           {
             breve: fields.text({
@@ -799,6 +844,13 @@ export default config({
             }),
             indirizzo: fields.text({
               label: "Indirizzo dello studio",
+              validation: { isRequired: false },
+            }),
+            orari: fields.text({
+              label: "Orari di apertura",
+              description:
+                "Facoltativo, utile per CAF e sportelli. Una riga per giorno o fascia, es. «Lun-Ven 9:00-13:00».",
+              multiline: true,
               validation: { isRequired: false },
             }),
           },

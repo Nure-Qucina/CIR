@@ -52,17 +52,41 @@ export const LINGUE = [
   { label: "Albanese", value: "sq" },
 ] as const;
 
+/**
+ * Illustrazione di copertina delle attività senza foto (vetrina). Con le
+ * foto la copertina è la prima foto; senza, si usa questa, o in mancanza
+ * quella predefinita del gruppo (alimentari → bottega, ristoranti → tavola).
+ */
+export const COPERTINE_SPONSOR = [
+  { label: "Automatica (dal gruppo)", value: "auto" },
+  { label: "Bottega / negozio", value: "bottega" },
+  { label: "Tavola apparecchiata", value: "tavola" },
+  { label: "Tajine (cucina nordafricana)", value: "tajine" },
+  { label: "Curry (cucina indiana e asiatica)", value: "curry" },
+  { label: "Pasta e pizza (cucina italiana)", value: "pasta" },
+  { label: "Datteri e pane (dolci, forno)", value: "datteri" },
+  { label: "Valigetta (servizi)", value: "valigetta" },
+] as const;
+
+export type CopertinaSponsor = (typeof COPERTINE_SPONSOR)[number]["value"];
+
 export const GRUPPI_SPONSOR = [
   { label: "Alimentari", value: "alimentari" },
   { label: "Ristoranti e dolci", value: "ristorazione" },
   { label: "Servizi", value: "servizi" },
 ] as const;
 
+/**
+ * Categorie dei professionisti, nell'ordine dei riquadri del filtro.
+ * Si mostrano sempre tutte, anche quelle ancora vuote: lì il sito invita a
+ * candidarsi. I valori «legale» e «fisco» restano per le schede già salvate.
+ */
 export const AREE_PROFESSIONISTI = [
-  { label: "Legale", value: "legale" },
-  { label: "Psicologia", value: "psicologia" },
-  { label: "Fisco e lavoro", value: "fisco" },
-  { label: "Creatività e web", value: "creativita" },
+  { label: "Avvocati", value: "legale" },
+  { label: "Commercialisti", value: "fisco" },
+  { label: "Architetti", value: "architettura" },
+  { label: "CAF e Patronato", value: "caf" },
+  { label: "Altre professioni", value: "altro" },
 ] as const;
 
 export type Zona = (typeof ZONE_ROMA)[number]["value"];

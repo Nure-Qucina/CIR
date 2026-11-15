@@ -37,7 +37,6 @@ export function MoscheeRubrica({ moschee }: { moschee: Moschea[] }) {
   const tz = useTranslations("rete.zone");
   const tzs = useTranslations("rete.zoneSotto");
   const ts = useTranslations("rete.servizi");
-  const tl = useTranslations("rete.lingue");
 
   const [zona, setZona] = useState<string>("tutte");
   const [q, setQ] = useState("");
@@ -293,13 +292,6 @@ export function MoscheeRubrica({ moschee }: { moschee: Moschea[] }) {
                         {ts(s)}
                       </li>
                     ))}
-                    {m.lingueKhutba.length > 0 && (
-                      <li className="bg-cream-dark text-ink rounded-full px-3 py-1 text-[13px] font-semibold">
-                        {t("khutba", {
-                          lingue: m.lingueKhutba.map((l) => tl(l)).join(", "),
-                        })}
-                      </li>
-                    )}
                   </ul>
                   <div className="flex flex-wrap gap-2">
                     {m.posizione && (

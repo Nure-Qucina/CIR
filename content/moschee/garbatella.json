@@ -1,14 +1,13 @@
 {
-  "nome": "garbatella",
+  "nome": "Garbatella Jame Masjid",
   "bozza": false,
   "zona": "sud",
   "municipio": "VIII",
   "quartiere": "Garbatella",
-  "mostraIndirizzo": false,
+  "mostraIndirizzo": true,
   "servizi": [],
-  "lingueKhutba": [
-    "it",
-    "ar"
-  ],
-  "contatti": {}
+  "contatti": {},
+  "indirizzo": "Via Ermenegildo Frediani 42",
+  "lat": 41.86815,
+  "lng": 12.49124
 }

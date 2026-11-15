@@ -20,15 +20,17 @@ const ILLUSTRAZIONE_AREA: Record<
   { src: string; width: number; height: number }
 > = {
   legale: ILLUSTRAZIONI.bilancia,
-  psicologia: ILLUSTRAZIONI.fumettoTeal,
-  fisco: ILLUSTRAZIONI.documento,
-  creativita: ILLUSTRAZIONI.creativita,
+  fisco: ILLUSTRAZIONI.calcolatrice,
+  architettura: ILLUSTRAZIONI.squadra,
+  caf: ILLUSTRAZIONI.documento,
+  altro: ILLUSTRAZIONI.valigetta,
 };
 
 /**
- * Elenco dei professionisti: si sceglie l'area da quattro riquadri
- * illustrati, poi (facoltativo) la lingua parlata. Due card per riga su
- * computer, una sul telefono.
+ * Elenco dei professionisti: si sceglie la categoria da cinque riquadri
+ * illustrati (sempre tutti, anche quelli ancora vuoti), poi (facoltativo) la
+ * lingua parlata. In una categoria vuota compare l'invito a candidarsi.
+ * Due card per riga su computer, una sul telefono.
  */
 export function ProfessionistiElenco({
   professionisti,
@@ -40,9 +42,9 @@ export function ProfessionistiElenco({
   const [area, setArea] = useState<AreaProfessionisti | "tutte">("tutte");
   const [lingua, setLingua] = useState<string>("tutte");
 
-  const aree = AREE_PROFESSIONISTI.filter((a) =>
-    professionisti.some((p) => p.area === a.value),
-  );
+  const aree = AREE_PROFESSIONISTI;
+  const quanti = (a: AreaProfessionisti) =>
+    professionisti.filter((p) => p.area === a).length;
   // Filtro lingua: solo le lingue diverse dall'italiano che qualcuno parla davvero.
   const lingue = LINGUE.filter(
     (l) =>
@@ -58,8 +60,7 @@ export function ProfessionistiElenco({
 
   return (
     <div className="flex flex-col gap-7">
-      {aree.length > 1 && (
-        <section
+      <section
           aria-labelledby="scegli-area"
           className="flex flex-col gap-3.5"
         >
@@ -77,10 +78,11 @@ export function ProfessionistiElenco({
               </button>
             )}
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 [&>*:last-child:nth-child(odd)]:col-span-2 sm:[&>*:last-child:nth-child(odd)]:col-span-1">
             {aree.map((a) => {
               const img = ILLUSTRAZIONE_AREA[a.value];
               const attiva = area === a.value;
+              const n = quanti(a.value);
               return (
                 <button
                   key={a.value}
@@ -88,28 +90,36 @@ export function ProfessionistiElenco({
                   aria-pressed={attiva}
                   onClick={() => setArea(attiva ? "tutte" : a.value)}
                   className={cn(
-                    "bg-cream-50 flex min-w-0 items-center gap-3 rounded-md p-3 text-start transition-shadow sm:flex-col sm:items-start sm:gap-2 sm:p-5",
+                    "bg-cream-50 flex min-w-0 flex-col items-start gap-2 rounded-md p-3 text-start transition-shadow sm:p-5",
                     attiva
                       ? "shadow-[inset_0_0_0_3px_var(--color-teal),0_10px_24px_-12px_rgb(42_31_14/0.45)]"
                       : "shadow-[0_1px_2px_rgb(42_31_14/0.08),0_6px_16px_-10px_rgb(42_31_14/0.3)] hover:shadow-[0_1px_2px_rgb(42_31_14/0.08),0_12px_24px_-12px_rgb(42_31_14/0.4)]",
                   )}
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center sm:h-28 sm:w-full sm:items-end">
+                  <span className="flex h-14 w-full shrink-0 items-end sm:h-28">
                     <Image
                       src={img.src}
                       width={img.width}
                       height={img.height}
                       alt=""
-                      sizes="(max-width: 640px) 44px, 160px"
-                      className="max-h-full w-auto object-contain sm:h-[100px]"
+                      sizes="(max-width: 640px) 72px, 160px"
+                      className="h-12 w-auto object-contain sm:h-[100px]"
                     />
                   </span>
-                  <span className="flex flex-col gap-1">
-                    <span className="text-ink text-sm leading-tight font-extrabold sm:text-lg">
+                  <span className="flex min-w-0 flex-col gap-1">
+                    <span className="text-ink text-[15px] leading-tight font-extrabold [overflow-wrap:anywhere] sm:text-lg">
                       {t(`aree.${a.value}`)}
                     </span>
                     <span className="text-ink-soft hidden text-sm leading-snug sm:block">
                       {t(`areeDesc.${a.value}`)}
+                    </span>
+                    <span
+                      className={cn(
+                        "text-xs font-bold",
+                        n > 0 ? "text-teal-700" : "text-ink-soft",
+                      )}
+                    >
+                      {n > 0 ? t("inElenco", { n }) : t("presto")}
                     </span>
                   </span>
                 </button>
@@ -117,7 +127,6 @@ export function ProfessionistiElenco({
             })}
           </div>
         </section>
-      )}
 
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         {lingue.length > 0 && (
@@ -157,7 +166,7 @@ export function ProfessionistiElenco({
             <b>{t("segnalaTitolo")}</b> {t("segnalaTesto")}
           </p>
           <Link
-            href="/contatti"
+            href="/sportello-legale"
             className="bg-ink text-cream inline-flex min-h-11 items-center rounded-full px-5 text-sm font-bold"
           >
             {t("segnalaCta")}
@@ -165,13 +174,30 @@ export function ProfessionistiElenco({
         </aside>
       )}
 
-      <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2 [&>li]:min-w-0">
-        {lista.map((p) => (
-          <li key={p.slug}>
-            <ProfessionistaCard p={p} />
-          </li>
-        ))}
-      </ul>
+      {lista.length > 0 ? (
+        <ul className="grid grid-cols-1 gap-6 lg:grid-cols-2 [&>li]:min-w-0">
+          {lista.map((p) => (
+            <li key={p.slug}>
+              <ProfessionistaCard p={p} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="foglio flex max-w-2xl flex-col items-start gap-3 px-6 py-8">
+          <h2 className="text-ink text-xl font-extrabold">
+            {area === "tutte"
+              ? t("vuotoTitolo")
+              : t("vuotoArea", { area: t(`aree.${area}`) })}
+          </h2>
+          <p className="text-ink-soft leading-relaxed">{t("vuotoAreaTesto")}</p>
+          <Link
+            href="/professionisti/candidati"
+            className="bg-ink text-cream inline-flex min-h-11 items-center rounded-full px-5 text-sm font-bold"
+          >
+            {t("candidatiCta")}
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

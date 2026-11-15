@@ -13,6 +13,29 @@ export function mapsUrl(q: {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(testo)}`;
 }
 
+/**
+ * Link esterni scritti a mano in Keystatic: «mercatoarabo.it», «@nome»,
+ * «instagram.com/nome» o l'URL completo diventano tutti un URL valido.
+ */
+export function linkEsterno(
+  v: string | undefined,
+  tipo: "sito" | "instagram" | "facebook",
+): string | undefined {
+  const s = v?.trim();
+  if (!s) return undefined;
+  if (/^https?:\/\//i.test(s)) return s;
+  const host = { instagram: "instagram.com", facebook: "facebook.com" } as const;
+  if (tipo !== "sito") {
+    const nome = s
+      .replace(/^@/, "")
+      .replace(/^(www\.)?(instagram|facebook)\.com\//i, "")
+      .replace(/\/+$/, "");
+    if (!nome) return undefined;
+    return `https://www.${host[tipo]}/${encodeURI(nome)}/`;
+  }
+  return `https://${s.replace(/^\/+/, "")}`;
+}
+
 /** Numero di telefono per i link tel: (solo cifre e +). */
 export function telHref(n: string): string {
   return `tel:${n.replace(/[^\d+]/g, "")}`;

@@ -33,6 +33,16 @@ export const ILLUSTRAZIONI = {
   valigetta: img("menu-professionisti", 360, 359),
   bilancia: img("bilancia", 606, 579),
   creativita: img("creativita", 846, 664),
+  // 15/11/2026: categorie Commercialisti e Architetti, Sportello legale.
+  calcolatrice: img("calcolatrice", 700, 619),
+  squadra: img("squadra", 700, 548),
+  megafono: img("megafono", 698, 700),
+  // Copertine della vetrina delle attività senza foto (15/11/2026).
+  tajine: img("tajine", 516, 700),
+  curry: img("curry", 586, 700),
+  pasta: img("pasta", 658, 700),
+  tavola: img("tavola", 687, 700),
+  datteri: img("datteri", 600, 459),
 } as const;
 
 export type NomeIllustrazione = keyof typeof ILLUSTRAZIONI;

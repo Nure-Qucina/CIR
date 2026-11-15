@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   ArrowLeft,
+  Clock,
   Globe,
   Mail,
   MapPin,
@@ -194,7 +196,11 @@ export default async function ProfessionistaPage({
             {p.descrizione && (
               <section className="flex max-w-2xl flex-col gap-3">
                 <h2 className="text-ink text-xl font-extrabold">
-                  {p.ambiti.length > 0 ? t("chiE") : t("diCosaSiOccupa")}
+                  {p.tipo === "azienda"
+                    ? t("ilServizio")
+                    : p.ambiti.length > 0
+                      ? t("chiE")
+                      : t("diCosaSiOccupa")}
                 </h2>
                 <div className="text-ink-soft flex flex-col gap-3 text-[17px] leading-relaxed">
                   {p.descrizione
@@ -206,6 +212,77 @@ export default async function ProfessionistaPage({
                     ))}
                 </div>
               </section>
+            )}
+
+            {p.servizi.length > 0 &&
+              ([true, false] as const).map((gratuito) => {
+                const gruppi = p.servizi.filter((g) => g.gratuito === gratuito);
+                if (gruppi.length === 0) return null;
+                return (
+                  <section
+                    key={String(gratuito)}
+                    className="flex flex-col gap-4"
+                  >
+                    <h2 className="text-ink flex flex-wrap items-center gap-3 text-xl font-extrabold">
+                      {gratuito ? t("serviziGratuiti") : t("serviziPagamento")}
+                      {gratuito && (
+                        <span className="bg-teal rounded-full px-3 py-0.5 text-xs font-extrabold tracking-[0.12em] text-white uppercase">
+                          {t("gratis")}
+                        </span>
+                      )}
+                    </h2>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      {gruppi.map((g) => (
+                        <div
+                          key={g.titolo}
+                          className={
+                            gratuito
+                              ? "foglio flex flex-col gap-3 p-5"
+                              : "border-border flex flex-col gap-3 rounded-md border p-5"
+                          }
+                        >
+                          <h3 className="text-ink text-base font-extrabold">
+                            {g.titolo}
+                          </h3>
+                          <ul className="flex flex-col gap-1.5">
+                            {g.voci.map((v) => (
+                              <li
+                                key={v}
+                                className="text-ink-soft flex gap-2.5 text-[15px] leading-snug"
+                              >
+                                <span
+                                  aria-hidden
+                                  className={
+                                    gratuito
+                                      ? "bg-teal mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full"
+                                      : "bg-orange mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full"
+                                  }
+                                />
+                                {v}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
+
+            {p.marchi && (
+              <figure className="flex flex-col gap-2">
+                <figcaption className="text-ink-soft text-sm font-semibold">
+                  {t("marchi")}
+                </figcaption>
+                <Image
+                  src={p.marchi}
+                  alt={t("marchiAlt", { nome: p.nome })}
+                  width={860}
+                  height={351}
+                  sizes="(max-width: 640px) 100vw, 420px"
+                  className="h-auto w-full max-w-[420px] rounded-md bg-white object-contain p-3"
+                />
+              </figure>
             )}
           </article>
 
@@ -238,7 +315,12 @@ export default async function ProfessionistaPage({
               </div>
             )}
 
-            {(c.telefono || c.whatsapp || c.email || c.sito || c.indirizzo) && (
+            {(c.telefono ||
+              c.whatsapp ||
+              c.email ||
+              c.sito ||
+              c.indirizzo ||
+              c.orari.length > 0) && (
               <div className="foglio flex flex-col gap-2.5 p-5">
                 <h2 className="text-ink text-lg font-extrabold">
                   {t("contatta")}
@@ -289,17 +371,29 @@ export default async function ProfessionistaPage({
                       className="text-teal mt-0.5 shrink-0"
                       aria-hidden
                     />
-                    {t("studio")}: {c.indirizzo}
+                    {p.tipo === "azienda" ? t("sede") : t("studio")}:{" "}
+                    {c.indirizzo}
                   </p>
+                )}
+                {c.orari.length > 0 && (
+                  <div className="text-ink-soft mt-1 flex gap-2 text-sm">
+                    <Clock
+                      size={16}
+                      className="text-teal mt-0.5 shrink-0"
+                      aria-hidden
+                    />
+                    <div>
+                      <p className="text-ink font-semibold">{t("orari")}</p>
+                      {c.orari.map((o) => (
+                        <p key={o}>{o}</p>
+                      ))}
+                    </div>
+                  </div>
                 )}
               </div>
             )}
           </aside>
         </div>
-
-        <p className="text-ink-soft border-orange max-w-3xl border-s-[3px] ps-4 font-serif text-[15px] italic">
-          {t("disclaimer")}
-        </p>
 
         {altri.length > 0 && (
           <section className="border-border flex flex-col gap-4 border-t pt-8">
