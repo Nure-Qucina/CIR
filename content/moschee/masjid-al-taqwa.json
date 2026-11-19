@@ -5,7 +5,7 @@
   "municipio": "V",
   "quartiere": "Torpignattara",
   "indirizzo": "Via Antonio Tempesta 100",
-  "mostraIndirizzo": false,
+  "mostraIndirizzo": true,
   "lat": 41.88356,
   "lng": 12.54056,
   "servizi": [],

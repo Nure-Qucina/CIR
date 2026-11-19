@@ -1,0 +1,13 @@
+{
+  "nome": "Masjid Abu Bakar",
+  "bozza": false,
+  "zona": "est",
+  "municipio": "V",
+  "quartiere": "Prenestino",
+  "indirizzo": "Viale Irpinia 6",
+  "mostraIndirizzo": true,
+  "lat": 41.89306,
+  "lng": 12.54956,
+  "servizi": [],
+  "contatti": {}
+}

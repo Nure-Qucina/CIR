@@ -1,13 +1,13 @@
 {
-  "nome": "Centro Cuturale Al-Abrar",
+  "nome": "Centro Culturale Al-Abrar",
   "bozza": false,
-  "zona": "sud",
+  "zona": "fuori",
   "municipio": "VIII",
-  "quartiere": "Roma 70",
-  "indirizzo": "Via Tazio Nuvolari 2",
+  "quartiere": "Tivoli Terme",
+  "indirizzo": "Via Tazio Nuvolari 2, Tivoli Terme",
   "mostraIndirizzo": true,
-  "lat": 41.83533,
-  "lng": 12.50505,
+  "lat": 41.94845,
+  "lng": 12.73179,
   "servizi": [],
   "contatti": {}
 }
