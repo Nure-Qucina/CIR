@@ -27,7 +27,7 @@ export async function generateMetadata({
   return {
     title: t("titolo"),
     description: t("metaDescrizione"),
-    alternates: buildAlternates("/sponsor", locale as Locale),
+    alternates: buildAlternates("/sostenitori", locale as Locale),
     openGraph: buildOgLocale(locale as Locale),
     robots: await robotsRete(),
   };

@@ -19,7 +19,7 @@ export const SEZIONI_RETE = [
     img: ILLUSTRAZIONI.moschea,
   },
   {
-    href: "/sponsor",
+    href: "/sostenitori",
     chiave: "sponsor",
     desc: "sponsorDesc",
     cta: "sponsorCta",

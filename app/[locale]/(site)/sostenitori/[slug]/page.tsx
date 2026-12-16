@@ -50,12 +50,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   const s = await getSponsorBySlug(slug, locale as Locale);
-  if (!s) return { title: "Sponsor" };
+  if (!s) return { title: "Sostenitori" };
   return {
     title: s.nome,
     description: s.fiducia || s.tipo,
     alternates: buildAlternates(
-      `/sponsor/${slug}`,
+      `/sostenitori/${slug}`,
       locale as Locale,
       await lingueSponsor(slug),
     ),
@@ -86,7 +86,7 @@ export default async function SponsorSchedaPage({
     : undefined;
   const crumbs = [
     { label: tc("home"), href: "/" },
-    { label: tn("sponsor"), href: "/sponsor" },
+    { label: tn("sponsor"), href: "/sostenitori" },
     { label: s.nome },
   ];
   const social = [
@@ -280,7 +280,7 @@ export default async function SponsorSchedaPage({
                 <li key={a.slug} className="min-w-0">
                   {/* h-full: tutte le card della riga alte uguali anche se un nome va a capo */}
                   <Link
-                    href={`/sponsor/${a.slug}`}
+                    href={`/sostenitori/${a.slug}`}
                     className="foglio hover:bg-cream flex h-full items-center gap-3 p-4"
                   >
                     <Monogramma nome={a.nome} src={a.logo} size={46} />
@@ -296,7 +296,7 @@ export default async function SponsorSchedaPage({
         )}
 
         <Link
-          href="/sponsor"
+          href="/sostenitori"
           className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-teal-700 underline-offset-4 hover:underline"
         >
           <ArrowLeft size={15} className="rtl:rotate-180" aria-hidden />

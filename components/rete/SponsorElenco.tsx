@@ -79,7 +79,7 @@ export function SponsorElenco({ sponsor }: { sponsor: Sponsor[] }) {
                   </p>
                   <h2 className="mt-1 text-[22px] leading-tight font-extrabold">
                     <Link
-                      href={`/sponsor/${s.slug}`}
+                      href={`/sostenitori/${s.slug}`}
                       className="after:absolute after:inset-0 after:z-0 focus-visible:underline focus-visible:outline-none group-hover:underline group-hover:underline-offset-4"
                     >
                       {s.nome}

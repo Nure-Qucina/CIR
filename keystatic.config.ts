@@ -526,7 +526,7 @@ export default config({
     }),
 
     sponsor: collection({
-      label: "Sponsor",
+      label: "Sostenitori",
       slugField: "nome",
       path: "content/sponsor/*",
       format: { data: "json" },
@@ -536,17 +536,17 @@ export default config({
           name: { label: "Nome dell'attività" },
           slug: {
             label: "Slug (URL)",
-            description: "Indirizzo: /sponsor/<slug>",
+            description: "Indirizzo: /sostenitori/<slug>",
           },
         }),
         bozza: fields.checkbox({
           label: "Bozza (nascosto dal sito)",
-          description: "Se attivo, lo sponsor non compare sul sito.",
+          description: "Se attivo, il sostenitore non compare sul sito.",
           defaultValue: false,
         }),
         gruppo: fields.select({
           label: "Categoria",
-          description: "Per i filtri della pagina Sponsor.",
+          description: "Per i filtri della pagina Sostenitori.",
           options: GRUPPI_SPONSOR,
           defaultValue: "alimentari",
         }),
@@ -595,7 +595,7 @@ export default config({
         }),
         descrizione: fields.text({
           label: "Presentazione (IT)",
-          description: "Scritta dallo sponsor: chi sono, cosa offrono.",
+          description: "Scritta dal sostenitore: chi sono, cosa offrono.",
           multiline: true,
           validation: { isRequired: false },
         }),
@@ -910,7 +910,7 @@ export default config({
         reteVisibile: fields.checkbox({
           label: "Mostra «La rete» sul sito",
           description:
-            "Moschee, Sponsor e Professionisti. Finché è spenta le sezioni non compaiono nel menu, nel footer e su Google: si aprono solo con il link diretto, per controllare i contenuti prima di pubblicarli.",
+            "Moschee, Sostenitori e Professionisti. Finché è spenta le sezioni non compaiono nel menu, nel footer e su Google: si aprono solo con il link diretto, per controllare i contenuti prima di pubblicarli.",
           defaultValue: false,
         }),
         payoff: fields.text({ label: "Payoff" }),

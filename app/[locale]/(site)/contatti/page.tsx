@@ -23,7 +23,7 @@ export async function generateMetadata({
   return {
     title: "Contatti",
     description:
-      "Scrivi alla Comunità Islamica di Roma. Per cittadini, giornalisti, istituzioni, sponsor, imprenditori e professionisti: dialogo, collaborazioni e richieste di informazioni.",
+      "Scrivi alla Comunità Islamica di Roma. Per cittadini, giornalisti, istituzioni, sostenitori, imprenditori e professionisti: dialogo, collaborazioni e richieste di informazioni.",
     alternates: buildAlternates("/contatti", locale as Locale),
     openGraph: buildOgLocale(locale as Locale),
   };

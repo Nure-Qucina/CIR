@@ -91,6 +91,23 @@ const nextConfig: NextConfig = {
     // Oltre i 4,5 MB la richiesta la rifiuta comunque Vercel.
     serverActions: { bodySizeLimit: "4.5mb" },
   },
+  /**
+   * 16/12/2026: la sezione «Sponsor» si chiama «Sostenitori», anche
+   * nell'indirizzo. I vecchi link (Google, condivisioni) portano alla
+   * pagina nuova, in tutte le lingue.
+   */
+  async redirects() {
+    return [
+      { source: "/sponsor", destination: "/sostenitori", permanent: true },
+      { source: "/sponsor/:slug", destination: "/sostenitori/:slug", permanent: true },
+      { source: "/:lingua(en|ar|bn)/sponsor", destination: "/:lingua/sostenitori", permanent: true },
+      {
+        source: "/:lingua(en|ar|bn)/sponsor/:slug",
+        destination: "/:lingua/sostenitori/:slug",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     // Keystatic: CSP minima obbligatoria + completa in osservazione. Le regole
     // successive sovrascrivono le precedenti per la stessa chiave.

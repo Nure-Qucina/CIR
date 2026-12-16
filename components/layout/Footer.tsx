@@ -30,7 +30,7 @@ export async function Footer({ locale }: { locale: Locale }) {
     ...(site.reteVisibile
       ? [
           { href: "/moschee", label: tNav("moschee") },
-          { href: "/sponsor", label: tNav("sponsor") },
+          { href: "/sostenitori", label: tNav("sponsor") },
           { href: "/professionisti", label: tNav("professionisti") },
           { href: "/sportello-legale", label: tNav("sportello") },
         ]

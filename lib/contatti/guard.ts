@@ -62,7 +62,7 @@ export const ETICHETTA_CATEGORIA: Record<CategoriaContatto, string> = {
   cittadino: "Cittadino",
   giornalista: "Giornalista",
   istituzione: "Istituzione",
-  sponsor: "Sponsor",
+  sponsor: "Sostenitore",
   imprenditore: "Imprenditore",
   professionista: "Professionista",
   altro: "Altro",

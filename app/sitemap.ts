@@ -132,7 +132,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           lastModified: now,
           priority: 0.8,
         }),
-        ...localizedEntries("/sponsor", ALL, {
+        ...localizedEntries("/sostenitori", ALL, {
           lastModified: now,
           priority: 0.6,
         }),
@@ -154,7 +154,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sponsorUrls = (
     await Promise.all(
       (reteVisibile ? sponsorSlugs : []).map(async (slug) =>
-        localizedEntries(`/sponsor/${slug}`, await lingueSponsor(slug), {
+        localizedEntries(`/sostenitori/${slug}`, await lingueSponsor(slug), {
           lastModified: now,
           priority: 0.5,
         }),
